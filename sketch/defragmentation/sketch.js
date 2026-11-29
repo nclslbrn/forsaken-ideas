@@ -32,16 +32,16 @@ import dashLine from './dashLine'
 const APP = document.getElementById('windowFrame'),
     CANVAS = document.createElement('canvas'),
     CTX = CANVAS.getContext('2d'),
-    DPI = quantity(72, dpi),
+    DPI = quantity(96, dpi),
     CSTM_FORMAT = quantity([35, 35], cm),
     SIZE = mul(CSTM_FORMAT, DPI).deref(),
     MARGIN = convert(mul(quantity(3, cm), DPI), NONE),
     BIG = Math.hypot(...SIZE) * 2,
     I = 18,
     STYLES = 6,
-    lineStep = 6,
+    lineStep = 8,
     lineWeight = 1.5,
-    bgColor = '#e6d4d3',
+    bgColor = '#fefefe',
     FALLBACK_PALETTE = {
         name: 'Default',
         colors: [
@@ -141,9 +141,7 @@ const hatchLines = (part) => {
         const p = add2([], c, mulN2([], nrm, t))
         lines.push(line(sub2([], p, dir), add2([], p, dir)))
     }
-    return lines
-        .map((l) => clipConvex(l, part)?.[0]?.points)
-        .filter(Boolean)
+    return lines.map((l) => clipConvex(l, part)?.[0]?.points).filter(Boolean)
 }
 
 // join hatch lines into one continuous path (boustrophedon) → fewer pen lifts
