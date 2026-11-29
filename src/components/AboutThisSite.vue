@@ -133,6 +133,7 @@
                     </p>
                 </div>
             </div>
+
             <a
                 class="button"
                 href="https://codeberg.org/nclslbrn/forsaken-ideas"
@@ -153,14 +154,22 @@
                 >
             </div>
         </div>
+        <div class="commits-log">
+            <CommitsGraph :commits="commits" />
+        </div>
     </div>
 </template>
 
 <script lang="ts">
+import CommitsGraph from '@/components/CommitsGraph.vue'
 export default {
     name: 'AboutThisSite',
+    components: { CommitsGraph },
     data() {
-        return { lang: 'en' }
+        return {
+            lang: 'en',
+            commits: []
+        }
     },
     props: {
         projectCount: Number
@@ -169,6 +178,9 @@ export default {
         switchLang: function (): void {
             this.lang = this.lang === 'en' ? 'fr' : 'en'
         }
+    },
+    async mounted() {
+        this.commits = await (await fetch('/commits.json')).json()
     }
 }
 </script>
@@ -213,12 +225,18 @@ export default {
     margin-right: auto;
 }
 
+.site-description,
+.commits-log {
+    max-width: 1280px;
+}
+
 .site-description p {
     clear: both;
     float: none;
     font-size: 1.2em;
     line-height: 1.5em;
     font-weight: 400;
+    hyphens: none;
 }
 
 .site-description button.small {
@@ -264,5 +282,9 @@ export default {
 
 .site-description a.button svg {
     margin-right: 0.25em;
+}
+
+.commits-log {
+    text-align: left;
 }
 </style>

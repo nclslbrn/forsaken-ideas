@@ -24,7 +24,7 @@
         --color-solid: var(--color-solid-light);
         --color-border: var(--color-border-light);
         --color-shadow: var(--color-shadow-light);
-        --color-primary: var(--dark-blue);
+        --color-primary: var(--dark-green);
         --color-secondary: var(--dark-purple);
         --box-shadow-default: var(--box-shadow-light-default);
         --box-shadow-active: var(--box-shadow-light-active);
@@ -69,9 +69,10 @@ body {
         color 0.5s,
         background-color 0.5s;
     line-height: 1.6;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-        'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji',
-        'Segoe UI Emoji', 'Segoe UI Symbol';
+    font-family:
+        -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+        Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol';
     font-size: 16px;
     font-weight: 500;
     text-rendering: optimizeLegibility;
@@ -115,7 +116,8 @@ h4,
 h5,
 h6 {
     margin: 3rem 0 1.38rem;
-    font-family: Frutiger, 'Frutiger Linotype', Univers, Calibri, 'Gill Sans',
+    font-family:
+        Frutiger, 'Frutiger Linotype', Univers, Calibri, 'Gill Sans',
         'Gill Sans MT', 'Myriad Pro', Myriad, 'DejaVu Sans Condensed',
         'Liberation Sans', 'Nimbus Sans L', Tahoma, Geneva, 'Helvetica Neue',
         Helvetica, Arial, sans-serif;
@@ -213,7 +215,7 @@ nav#iconav ul {
     display: flex;
     flex-flow: row nowrap;
     justify-content: center;
-    border: 1px solid var(--color-border);
+    border-top: 1px solid var(--color-border);
     background: var(--color-bg);
     list-style-type: none;
 }
@@ -229,7 +231,9 @@ nav#iconav ul {
         margin: 1em;
         flex-flow: column nowrap;
         justify-content: stretch;
+        border: 1px solid var(--color-border);
         width: 3.9rem;
+        border-radius: 2em;
     }
 
     nav#iconav ul li:not(:last-child) {
@@ -401,9 +405,9 @@ body.openedOffWindow #offFrame {
 button,
 label,
 input[type='text'] {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-        Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol';
+    font-family:
+        -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
+        sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
     font-size: 1em;
     text-align: center;
     box-sizing: border-box;

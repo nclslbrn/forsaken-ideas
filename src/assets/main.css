@@ -10,9 +10,9 @@
 :root {
     font-family: 'Geist', sans-serif;
     --color-text-light: #1d2021;
-    --color-bg-light: #fff;
+    --color-bg-light: #f4f2f2;
     --color-solid-light: #f2f2f2;
-    --color-border-light: #333;
+    --color-border-light: #ccc;
     --box-shadow-light-default: 0 0.6em 0.9em 0 #0000005e;
     --box-shadow-light-active: 0 0.2em 0.4em 0 #0000006b;
 
@@ -23,7 +23,6 @@
     --box-shadow-dark-default: 0 0 0 0.5em var(--color-solid-dark);
     --box-shadow-dark-active: 0 0 0 2px var(--color-border-dark);
 }
-
 
 @media (prefers-color-scheme: light) {
     :root {
@@ -108,8 +107,8 @@ body {
     height: -webkit-fill-available;
     background: var(--color-bg);
     background: radial-gradient(
-      farthest-corner var(--color-solid), 
-      var(--color-bg)
+        farthest-corner var(--color-solid),
+        var(--color-bg)
     );
 }
 
@@ -135,7 +134,7 @@ p {
 }
 
 button {
-  font-family: inherit;
+    font-family: inherit;
 }
 
 header h1 span {
@@ -225,7 +224,7 @@ button svg,
 
 button.active,
 .button.active {
-    color: var(--color-secondary);
+    color: var(--color-primary);
 }
 
 button:hover,
@@ -252,7 +251,7 @@ a.button {
     padding: 1em 0 1em 0;
     scrollbar-width: none;
     -ms-overflow-style: none;
- }
+}
 
 .the-wall header {
     max-width: 30vw;

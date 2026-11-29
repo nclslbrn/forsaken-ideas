@@ -63,6 +63,7 @@ typings/
 
 # build
 public/sketch/**
+public/commits.json
 !public/sketch/color.css
 !public/sketch/project.css
 dist/*

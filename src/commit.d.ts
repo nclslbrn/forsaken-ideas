@@ -1,0 +1,33 @@
+export type FileStatus = 'added' | 'modified' | 'removed' | 'renamed'
+
+export interface CommitFile {
+    name: string
+    status: FileStatus
+}
+
+export interface Commit {
+    sha: string
+    url: string
+    message: string
+    author: string
+    date: string // ISO 8601
+    projects?: string[]
+    folders: Record<string, CommitFile[]>
+}
+
+export type Mode = 'week' | 'month'
+
+export interface Bucket {
+    key: string
+    start: Date
+    commits: Commit[]
+}
+
+export interface Margin {
+    t: number
+    r: number
+    b: number
+    l: number
+}
+
+export type Point = [number, number]

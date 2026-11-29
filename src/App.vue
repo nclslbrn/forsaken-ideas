@@ -88,6 +88,7 @@ export default defineComponent({
             }
             this.params.sorting = prop
             this.setUrlParams({ sorting: prop })
+            this.addObserver()
         },
         /**
          * Reverse the projects array
@@ -289,7 +290,7 @@ export default defineComponent({
 <style scoped>
 .the-wall,
 #about {
-    height: 85vh;
+    height: 88cqh;
     flex-grow: 1;
 }
 
