@@ -9,6 +9,7 @@
         "gallery:preview": "vite preview",
         "gallery:serve": "http-server dist/",
         "gallery:build-only": "vite build",
+        "gallery:build-commit": "node scripts/build-commits.mjs >> .git/commits-build.log 2>&1",
         "gallery:type-check": "vue-tsc --noEmit -p tsconfig.app.json --composite false",
         "gallery:lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore",
         "gallery:format": "prettier --write src/",
