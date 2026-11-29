@@ -246,11 +246,11 @@ init()
 window.init = init
 
 window['exportJPG'] = () => {
-    downloadCanvas(CANVAS, `Walker is back-${seed}`, 'jpeg', 1)
+    downloadCanvas(CANVAS, `Polygraph-${seed}`, 'jpeg', 1)
 }
 window['exportSVG'] = () => {
     downloadWithMime(
-        `Walker is back-${seed}.svg`,
+        `Polygraph-${seed}.svg`,
         asSvg(
             svgDoc(
                 {
