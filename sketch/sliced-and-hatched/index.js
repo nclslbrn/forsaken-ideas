@@ -15,8 +15,8 @@ import modularGrid from './modular-grid'
 import dashLine from './dashLine'
 
 const DPI = quantity(96, dpi), // default settings in inkscape
-    // CSTM_FORMAT = quantity([297, 297], mm),
-    SIZE = mul(DIN_A3, DPI).deref(),
+    CSTM_FORMAT = quantity([297, 297], mm),
+    SIZE = mul(CSTM_FORMAT, DPI).deref(),
     MARGIN = convert(mul(quantity(25, mm), DPI), NONE),
     ROOT = document.getElementById('windowFrame'),
     CANVAS = document.createElement('canvas'),
@@ -47,7 +47,7 @@ const init = () => {
     CANVAS.height = SIZE[1]
 
     settings = {
-        gridNumDivision: RND.minmaxInt(12, 48),
+        gridNumDivision: RND.minmaxInt(4, 12),
         basePolyNumPoints: RND.minmaxInt(48, 72),
         sliceNumDivision: RND.minmaxInt(2, 4),
         hatchAngle: Array.from(Array(16)).map((_, i) => (i / 8) * Math.PI),
@@ -57,10 +57,10 @@ const init = () => {
         numLayer: [RND.minmaxInt(1, 2), RND.minmaxInt(3, 4)],
         step: 5, //RND.minmaxInt(4, 12), // <- density pixel | plotter
         dashLength: [RND.minmaxInt(48, 64), RND.minmaxInt(96, 128)],
-        emptyPartChance: 0.1,
-        padding: 0.25,
+        emptyPartChance: 0.3,
+        padding: 0.5,
         radius: 8,
-        lineWeight: 1
+        lineWeight: 1.25
     }
 
     const gridCells = modularGrid(
