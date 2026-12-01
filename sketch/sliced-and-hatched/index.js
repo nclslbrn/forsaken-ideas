@@ -1,4 +1,4 @@
-import { rect, group, svgDoc, asSvg, polyline } from '@thi.ng/geom'
+import { rect, group, svgDoc, asSvg, polyline, polygon } from '@thi.ng/geom'
 // import '../framed-canvas.css'
 import infobox from '../../sketch-common/infobox'
 import handleAction from '../../sketch-common/handle-action'
@@ -13,6 +13,8 @@ import { inset, roundCorners } from './polyShape'
 import { buildWavyHatch } from './hatch'
 import modularGrid from './modular-grid'
 import dashLine from './dashLine'
+import { asemicWriting } from './asemic-writing'
+import { polyToRect } from './polyToRect'
 
 const DPI = quantity(96, dpi), // default settings in inkscape
     CSTM_FORMAT = quantity([297, 297], mm),
@@ -47,7 +49,7 @@ const init = () => {
     CANVAS.height = SIZE[1]
 
     settings = {
-        gridNumDivision: RND.minmaxInt(4, 12),
+        gridNumDivision: RND.minmaxInt(8, 16),
         basePolyNumPoints: RND.minmaxInt(48, 72),
         sliceNumDivision: RND.minmaxInt(2, 4),
         hatchAngle: Array.from(Array(16)).map((_, i) => (i / 8) * Math.PI),
@@ -55,12 +57,15 @@ const init = () => {
         baseAmpPx: RND.minmaxInt(4, 12),
         amplitude: [RND.minmax(0.5, 1), RND.minmaxInt(1.5, 3)],
         numLayer: [RND.minmaxInt(1, 2), RND.minmaxInt(3, 4)],
-        step: 5, //RND.minmaxInt(4, 12), // <- density pixel | plotter
+        step: 7, //RND.minmaxInt(4, 12), // <- density pixel | plotter
         dashLength: [RND.minmaxInt(48, 64), RND.minmaxInt(96, 128)],
-        emptyPartChance: 0.3,
-        padding: 0.5,
-        radius: 8,
-        lineWeight: 1.25
+        signSize: [RND.minmaxInt(4, 12), RND.minmaxInt(12, 16)],
+        emptyPartChance: 0.5,
+        partWithWritingChance: 0.35,
+        polygonContourChance: 0.35,
+        padding: 4,
+        radius: 4,
+        lineWeight: 1
     }
 
     const gridCells = modularGrid(
@@ -97,17 +102,24 @@ const init = () => {
     const paths = []
 
     parts.forEach((part) => {
-        if (RND.float() < settings.emptyPartChance) return
+        if (RND.float() < settings.emptyPartChance) {
+            if (RND.float() < settings.partWithWritingChance) {
+                const rect = polyToRect(part)
+                paths.push(...asemicWriting(rect, settings.signSize))
+            } else if (RND.float() < settings.polygonContourChance) {
+                paths.push(polygon(part))
+            }
+        } else {
+            const hatches = buildWavyHatch(part, RND, settings)
+                .flat()
+                .filter((pts) => pts.length > 1)
 
-        const hatches = buildWavyHatch(part, RND, settings)
-            .flat()
-            .filter((pts) => pts.length > 1)
-
-        if (hatches.length) {
-            const dashed = hatches.map((pts) =>
-                dashLine(pts, RND.minmaxInt(...settings.dashLength), 1, RND)
-            )
-            paths.push(...dashed.flat())
+            if (hatches.length) {
+                const dashed = hatches.map((pts) =>
+                    dashLine(pts, RND.minmaxInt(...settings.dashLength), 1, RND)
+                )
+                paths.push(...dashed.flat())
+            }
         }
     })
     // console.log(`seed: ${seed}\nshapes: ${parts.length}`)

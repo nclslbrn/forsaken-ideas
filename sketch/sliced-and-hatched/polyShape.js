@@ -19,6 +19,7 @@ const dedupe = (pts) =>
 
 /** Mitered inset of a simple polygon. Returns null if the piece collapses. */
 export const inset = (pts, dist, miter = 0.1) => {
+    if (!pts) return null
     const src = dedupe(pts)
     const n = src.length
     if (n < 3) return null
