@@ -63,6 +63,34 @@ html {
     font-size: 16px;
 }
 
+::-webkit-scrollbar {
+    height: 12px;
+    width: 6px;
+    background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    -webkit-border-radius: 1ex;
+}
+
+::-webkit-scrollbar-corner {
+    background: var(--color-primary);
+}
+
+@supports (not selector(::-webkit-scrollbar)) {
+    html {
+        scrollbar-width: thin;
+        scrollbar-gutter: stable;
+        scrollbar-color: var(--color-primary) var(--color-bg);
+    }
+}
+
+::selection {
+    color: var(--color-bg);
+    background-color: var(--color-primary);
+}
+
 *,
 *::before,
 *::after {

@@ -250,8 +250,10 @@ export default defineComponent({
                 <nav>
                     <ul>
                         <li>
-                            <button class="prevProj" @click="prevProj">
-                                &#60;
+                            <button @click="prevProj">
+                                <svg class="icon icon-chevron-left">
+                                    <use xlink:href="#icon-chevron-left"></use>
+                                </svg>
                             </button>
                         </li>
                         <li>
@@ -261,8 +263,10 @@ export default defineComponent({
                             ><small>projects</small>
                         </li>
                         <li>
-                            <button class="prevProj" @click="nextProj">
-                                &#62;
+                            <button @click="nextProj">
+                                <svg class="icon icon-chevron-right">
+                                    <use xlink:href="#icon-chevron-right"></use>
+                                </svg>
                             </button>
                         </li>
                     </ul>
@@ -364,6 +368,11 @@ export default defineComponent({
 
 .ui nav ul li {
     border-right: 1px solid var(--color-border);
+}
+
+.ui nav ul li button svg {
+    width: 1em;
+    height: 1em;
 }
 
 .ui nav ul li:last-child {

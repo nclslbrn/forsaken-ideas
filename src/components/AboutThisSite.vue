@@ -246,7 +246,7 @@ export default {
 
 @media screen and (min-width: 900px) {
     .site-description {
-        padding: 2em 6em;
+        padding: 2em 0;
     }
 
     .text-column {
@@ -286,5 +286,6 @@ export default {
 
 .commits-log {
     text-align: left;
+    margin-bottom: 2em;
 }
 </style>
