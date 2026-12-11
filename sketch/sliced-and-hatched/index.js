@@ -17,9 +17,9 @@ import { asemicWriting } from './asemic-writing'
 import { polyToRect } from './polyToRect'
 
 const DPI = quantity(96, dpi), // default settings in inkscape
-    CSTM_FORMAT = quantity([297, 297], mm),
-    SIZE = mul(CSTM_FORMAT, DPI).deref(),
-    MARGIN = convert(mul(quantity(25, mm), DPI), NONE),
+    //STM_FORMAT = quantity([297, 297], mm),
+    SIZE = mul(DIN_A3, DPI).deref(),
+    MARGIN = convert(mul(quantity(40, mm), DPI), NONE),
     ROOT = document.getElementById('windowFrame'),
     CANVAS = document.createElement('canvas'),
     CTX = CANVAS.getContext('2d'),
@@ -57,13 +57,13 @@ const init = () => {
         baseAmpPx: RND.minmaxInt(4, 12),
         amplitude: [RND.minmax(0.5, 1), RND.minmaxInt(1.5, 3)],
         numLayer: [RND.minmaxInt(1, 2), RND.minmaxInt(3, 4)],
-        step: 7, //RND.minmaxInt(4, 12), // <- density pixel | plotter
+        step: RND.minmaxInt(4, 12), // <- density pixel | plotter
         dashLength: [RND.minmaxInt(48, 64), RND.minmaxInt(96, 128)],
-        signSize: [RND.minmaxInt(4, 12), RND.minmaxInt(12, 16)],
+        signSize: [RND.minmaxInt(6, 12), RND.minmaxInt(8, 16)],
         emptyPartChance: 0.5,
-        partWithWritingChance: 0.35,
-        polygonContourChance: 0.35,
-        padding: 4,
+        partWithWritingChance: 0.15,
+        polygonContourChance: 0.15,
+        padding: 2,
         radius: 4,
         lineWeight: 1
     }
@@ -79,7 +79,6 @@ const init = () => {
         [x + w, y + h],
         [x, y + h]
     ])
-    //.map((pts) => resample(polyline(pts), { dist: 12 }).points)
 
     // Poly subdivision -----------------------------------------------
     let pieces = gridCells // flat list of point arrays
@@ -91,10 +90,10 @@ const init = () => {
         }
         pieces = next
     }
+    // Add padding and round corner on each part -----------------------
     const padded = pieces.map((pts) =>
         inset(roundCorners(pts, settings.radius), settings.padding)
     )
-
     const parts = padded
         .map((pts) => inset(pts, settings.padding))
         .filter(Boolean)
