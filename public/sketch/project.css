@@ -216,7 +216,8 @@ nav#iconav ul {
     flex-flow: row nowrap;
     justify-content: center;
     border-top: 1px solid var(--color-border);
-    background: var(--color-bg);
+    background: color-mix(in srgb,var(--color-bg) 20%, transparent);
+    backdrop-filter: blur(4px);
     list-style-type: none;
 }
 
@@ -250,8 +251,8 @@ nav#iconav button {
     line-height: 1rem;
     text-align: center;
     background: none;
-    border: 2px solid var(--color-bg);
-    border-radius: 1.2em;
+    border: 2px solid transparent;
+    border-radius: 1.4em;
 }
 
 nav#iconav button svg {
