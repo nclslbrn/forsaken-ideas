@@ -1,1 +1,10 @@
-{"libs":[""],"info":"TODO","topic":"Onlytype","action":[{"name":"init","icon":"sync"},{"name":"download","icon":"file-media"}],"date":"2024-06-21"}
+{
+    "libs": [""],
+    "info": "TODO",
+    "topic": "Only type",
+    "action": [
+        { "name": "init", "icon": "sync" },
+        { "name": "download", "icon": "file-media" }
+    ],
+    "date": "2024-06-21"
+}

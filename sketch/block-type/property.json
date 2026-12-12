@@ -1,11 +1,11 @@
 {
-  "libs":[""],
-  "info":"A grid where some cells are filled with text then sometime skewed",
-  "topic":"OnlyType",
-  "action":[
-    {"name":"init","icon":"sync"},
-    {"name":"capture","icon":"file-media"},
-    {"name":"export_svg","icon":"desktop-download"}
-  ],
-  "date":"2024-05-04"
+    "libs": [""],
+    "info": "A grid where some cells are filled with text then sometime skewed",
+    "topic": "Only type",
+    "action": [
+        { "name": "init", "icon": "sync" },
+        { "name": "capture", "icon": "file-media" },
+        { "name": "export_svg", "icon": "desktop-download" }
+    ],
+    "date": "2024-05-04"
 }
