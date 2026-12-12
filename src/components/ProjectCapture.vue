@@ -15,6 +15,14 @@ export default {
         index: {
             type: Number
         }
+    },
+    data() {
+        return { loaded: false }
+    },
+    methods: {
+        onLoaded() {
+            this.loaded = true
+        }
     }
 }
 </script>
@@ -25,12 +33,13 @@ export default {
     >
         <img
             v-if="seen"
-            class="loaded"
+            :class="loaded ? 'loaded' : 'loading'"
             :src="`./sketch/${project.src}/thumbnail.webp`"
             :alt="project.title"
             :key="project.src"
+            @load="onLoaded"
         />
-        <DefaultCaptureImg v-else class="loading" />
+        <DefaultCaptureImg v-else class="placeholder" />
     </button>
 </template>
 
@@ -60,10 +69,11 @@ export default {
     border: 1px solid var(--color-primary);
 }
 
-.project-preview .loading {
+.project-preview .placeholder {
     display: block;
     aspect-ratio: 1 / 1;
     width: auto;
+    opacity: 0.75;
     min-height: 436px;
 }
 
@@ -71,12 +81,16 @@ export default {
     float: left;
     max-height: 60vh;
     width: auto;
-    opacity: 1;
-    transition: opacity 0.95s ease-in;
+    opacity: 0;
+    transition: all 350ms ease-in-out;
 }
 
-.project-preview.active img,
-.project-preview:hover img {
+.project-preview img.loaded {
+    opacity: 1;
+}
+
+.project-preview.active img.loaded,
+.project-preview:hover img.loaded {
     opacity: 0.75;
 }
 

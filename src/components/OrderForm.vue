@@ -52,7 +52,8 @@ form {
     form button {
         position: relative;
         padding: 0.5em;
-        font-size: 14px;
+        /* font-size: 14px; */
+        font-size: inherit;
         border: none;
     }
 

@@ -9,11 +9,10 @@
     background-image: linear-gradient(
         90deg,
         var(--color-bg),
-        var(--color-solid) 50%,
-        var(--color-bg)
+        color-mix(in srgb, var(--color-border) 75%, var(--color-bg)) 50%,
+        var(--color-solid)
     );
     background-size: 99% 100%;
-
     animation: loading 750ms linear infinite normal forwards;
 }
 
