@@ -1,1 +1,11 @@
-{"topic":"Random walk","libs":[],"action":[{"name":"init","icon":"sync"},{"name":"exportJPG","icon":"file-media"},{"name":"exportSVG","icon":"desktop-download"}],"info":"todo","date":"2026-11-22"}
+{
+    "topic": "Random walk",
+    "libs": [],
+    "action": [
+        { "name": "init", "icon": "sync" },
+        { "name": "exportJPG", "icon": "file-media" },
+        { "name": "exportSVG", "icon": "desktop-download" }
+    ],
+    "info": "Random curve in random polygon from random split",
+    "date": "2026-11-22"
+}

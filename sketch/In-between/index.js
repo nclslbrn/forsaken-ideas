@@ -203,11 +203,11 @@ window['init'] = () => {
     init()
 }
 window['exportJPG'] = () =>
-    downloadCanvas(CANVAS_2D, `2024-10-06-${seed}`, 'jpeg', 1)
+    downloadCanvas(CANVAS_2D, `In-between-${seed}`, 'jpeg', 1)
 
 window['exportSVG'] = () =>
     downloadWithMime(
-        `2024-10-06-${seed}.svg`,
+        `In-between-${seed}.svg`,
         asSvg(
             svgDoc(
                 {

@@ -6,6 +6,6 @@
         { "name": "exportJPG", "icon": "file-media" },
         { "name": "exportSVG", "icon": "desktop-download" }
     ],
-    "info": "todo",
+    "info": "Using the Chebyshev distance to identify regions or parts within a noisy texture",
     "date": "2026-04-03"
 }
