@@ -6,6 +6,6 @@
         { "name": "exportJPG", "icon": "file-media" },
         { "name": "exportSVG", "icon": "desktop-download" }
     ],
-    "info": "This sketch was made to illustrate a short text for <a href=\"https://bonne-ambiance.fr\">Bonne Ambiance</a> {web/fan}zine. To create this visual, the <a href=\"https://trmm.net/Asteroids_font/\">Asteroid Font</a> was used.",
+    "info": "A self-stabilising grid absorbs this shifting geometry, always returning to its own fixed proportions. Two algorithmic families drive the piece: thirty-four composers, selecting and arranging letters, numbers and punctuation into recurring patterns, and thirty-three animators, pulsing cell sizes through seamless looping cycles. Their interplay forms an autopoietic system, self-regulating, breathing, occasionally erasing its own cells under pressure.",
     "date": "2026-05-09"
 }
