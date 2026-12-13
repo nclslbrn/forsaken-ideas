@@ -5,7 +5,6 @@ import { writeFile, rename, mkdir } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 
 const run = promisify(execFile)
-
 const REMOTE_URL = 'https://codeberg.org/nclslbrn/forsaken-ideas'
 const OUT = resolve(process.env.COMMITS_OUT ?? 'public/commits.json')
 const LIMIT = Number(process.env.COMMITS_LIMIT ?? 0) // 0 = whole history
@@ -63,7 +62,7 @@ const main = async () => {
     const { stdout } = await run('git', args, {
         maxBuffer: 256 * 1024 * 1024
     })
-
+    console.log('git command processed')
     const commits = stdout
         .split('\x1e')
         .slice(1)
@@ -94,6 +93,7 @@ const main = async () => {
 }
 
 main().catch((err) => {
-    console.error(err.message)
+    console.error(err.stack ?? err.message)
+    if (err.stderr) console.error(err.stderr) // git's own error, if git log failed
     process.exit(1)
 })

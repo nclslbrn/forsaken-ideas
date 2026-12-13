@@ -23,11 +23,8 @@ export interface Bucket {
     commits: Commit[]
 }
 
-export interface Margin {
-    t: number
-    r: number
-    b: number
-    l: number
+interface AsciiRow {
+    id: number
+    y: string // y-axis label, already padded
+    cells: string[] // one character per period
 }
-
-export type Point = [number, number]

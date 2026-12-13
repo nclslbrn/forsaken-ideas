@@ -1,6 +1,11 @@
 <template>
     <div id="about">
         <h2>Forsaken ideas</h2>
+
+        <div class="commits-log">
+            <CommitsGraph :commits="commits" />
+        </div>
+
         <h3>
             Currently, {{ projectCount }} projects archived
             <button class="small" @click.prevent="switchLang">
@@ -154,9 +159,6 @@
                 >
             </div>
         </div>
-        <div class="commits-log">
-            <CommitsGraph :commits="commits" />
-        </div>
     </div>
 </template>
 
@@ -286,6 +288,6 @@ export default {
 
 .commits-log {
     text-align: left;
-    margin-bottom: 2em;
+    margin-bottom: 7em;
 }
 </style>
