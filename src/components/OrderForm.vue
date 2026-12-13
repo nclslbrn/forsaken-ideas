@@ -51,19 +51,34 @@ form {
 @media screen and (min-width: 800px) {
     form button {
         position: relative;
-        padding: 0.5em;
+        padding: 0.5em 0;
+        margin-left: 0.5em;
         font-size: inherit;
         border: none;
+        text-decoration: underline;
     }
 
     form button:hover,
     form button:focus {
-        box-shadow: inset 0 0 0 1px var(--color-primary);
+        text-decoration: none;
     }
 
-    form button:hover,
-    form button:focus {
-        box-shadow: inset 0 0 0 1px var(--color-primary);
+    form button::before {
+        content: ' ';
+        float: left;
+    }
+
+    form button::after {
+        content: ' ';
+        float: right;
+    }
+
+    form button.active::before {
+        content: '[';
+    }
+
+    form button.active::after {
+        content: ']';
     }
 }
 </style>

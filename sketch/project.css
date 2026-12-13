@@ -216,7 +216,7 @@ nav#iconav ul {
     flex-flow: row nowrap;
     justify-content: center;
     border-top: 1px solid var(--color-border);
-    background: color-mix(in srgb,var(--color-bg) 20%, transparent);
+    background: color-mix(in srgb,var(--color-bg) 50%, transparent);
     backdrop-filter: blur(4px);
     list-style-type: none;
 }

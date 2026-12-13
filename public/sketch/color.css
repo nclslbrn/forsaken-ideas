@@ -27,7 +27,7 @@
 
 :root body,
 :root body[theme='blue'] {
-    --color-primary: var(--dark-green);
+    --color-primary: var(--dark-red);
     --color-secondary: var(--dark-purple);
 }
 

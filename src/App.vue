@@ -371,8 +371,14 @@ export default defineComponent({
 }
 
 .ui nav ul li button svg {
-    width: 1em;
-    height: 1em;
+    margin: -0.25em;
+    width: 1.5em;
+    height: 1.5em;
+    vertical-align: middle;
+}
+
+.ui nav ul li button:hover svg {
+    fill: var(--color-primary);
 }
 
 .ui nav ul li:last-child {

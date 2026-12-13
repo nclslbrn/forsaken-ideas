@@ -10,8 +10,8 @@
 :root {
     font-family: 'Geist', sans-serif;
     --color-text-light: #1d2021;
-    --color-bg-light: #f8f6f6;
-    --color-solid-light: #f2f2f2;
+    --color-bg-light: #fefefe;
+    --color-solid-light: #ffffff;
     --color-border-light: #ccc;
     --box-shadow-light-default: 0 0.6em 0.9em 0 #8383835e;
     --box-shadow-light-active: 0 0.2em 0.4em 0 #8383836b;
@@ -31,7 +31,7 @@
         --color-solid: var(--color-solid-light);
         --color-border: var(--color-border-light);
         --color-shadow: var(--color-shadow-light);
-        --color-primary: var(--dark-blue);
+        --color-primary: var(--dark-red);
         --color-secondary: var(--dark-purple);
         --box-shadow-default: var(--box-shadow-light-default);
         --box-shadow-active: var(--box-shadow-light-active);
@@ -112,19 +112,11 @@ body {
         background-color 0.5s;
     line-height: 1.6;
     font-family:
-        'Geist',
-        -apple-system,
-        BlinkMacSystemFont,
-        'Segoe UI',
-        Roboto,
-        'Helvetica Neue',
-        Arial,
-        sans-serif,
-        'Apple Color Emoji',
-        'Segoe UI Emoji',
-        'Segoe UI Symbol';
+        'IBM Plex Mono', 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Menlo,
+        Consolas, monospace;
     font-size: 16px;
     font-weight: 500;
+    text-shadow: 0 0 6px color-mix(in srgb, var(--color-text) 25%, transparent);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -146,6 +138,18 @@ h2,
 h3,
 h4 {
     font-weight: 900;
+    font-family:
+        'Geist',
+        -apple-system,
+        BlinkMacSystemFont,
+        'Segoe UI',
+        Roboto,
+        'Helvetica Neue',
+        Arial,
+        sans-serif,
+        'Apple Color Emoji',
+        'Segoe UI Emoji',
+        'Segoe UI Symbol';
 }
 
 h1 {
