@@ -9,7 +9,7 @@
     background-image: linear-gradient(
         90deg,
         var(--color-bg),
-        color-mix(in srgb, var(--color-border) 75%, var(--color-bg)) 50%,
+        color-mix(in srgb, var(--color-border) 25%, var(--color-bg)) 50%,
         var(--color-solid)
     );
     background-size: 99% 100%;

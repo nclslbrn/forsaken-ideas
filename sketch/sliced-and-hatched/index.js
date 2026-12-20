@@ -1,5 +1,5 @@
 import { rect, group, svgDoc, asSvg, polyline, polygon } from '@thi.ng/geom'
-// import '../framed-canvas.css'
+import '../framed-canvas.css'
 import infobox from '../../sketch-common/infobox'
 import handleAction from '../../sketch-common/handle-action'
 import { downloadCanvas, downloadWithMime } from '@thi.ng/dl-asset'
@@ -29,7 +29,7 @@ const DPI = quantity(96, dpi), // default settings in inkscape
 let RND, settings, seed, width, height, drawElems
 let firstRun = true
 
-document.querySelector('#windowFrame').style.overflowY = 'auto'
+// document.querySelector('#windowFrame').style.overflowY = 'auto'
 ROOT.appendChild(CANVAS)
 
 const updateUrl = () => {
@@ -60,12 +60,12 @@ const init = () => {
         step: RND.minmaxInt(4, 12), // <- density pixel | plotter
         dashLength: [RND.minmaxInt(48, 64), RND.minmaxInt(96, 128)],
         signSize: [RND.minmaxInt(6, 12), RND.minmaxInt(8, 16)],
-        emptyPartChance: 0.5,
+        emptyPartChance: 0.45,
         partWithWritingChance: 0.15,
         polygonContourChance: 0.15,
         padding: 2,
         radius: 4,
-        lineWeight: 1
+        lineWeight: 1.25
     }
 
     const gridCells = modularGrid(

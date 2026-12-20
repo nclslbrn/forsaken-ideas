@@ -25,10 +25,12 @@ export default {
         </button>
         <div class="project-caption--meta">
             <div class="date">
-                <strong>Created:</strong>&nbsp;<span>{{ project.date }}</span>
+                <span class="meta-label">date</span>
+                <span>{{ project.date }}</span>
             </div>
             <div class="topic">
-                <strong>Topic:</strong>&nbsp;<span>{{ project.topic }}</span>
+                <span class="meta-label">topic</span>
+                <span>{{ project.topic }}</span>
             </div>
         </div>
     </div>
@@ -45,11 +47,11 @@ export default {
 }
 
 .project-caption--title {
-    display: block;
+    display: flex;
+    align-items: center;
     width: 100%;
     max-width: 100%;
-    max-height: 3em;
-    min-height: 3em;
+    height: var(--bar-cell-h);
     text-align: left;
     text-decoration: none;
     text-overflow: ellipsis;
@@ -67,11 +69,11 @@ export default {
 .project-caption--title:hover,
 .project-caption--title:focus {
     color: var(--color-primary);
+    background: none;
 }
 
 @media screen and (max-width: 1080px) {
     .project-caption--title {
-        font-size: 1.2em;
         line-height: 1;
     }
 
@@ -89,7 +91,7 @@ export default {
     .project-caption--meta {
         display: inline-flex;
         width: 100%;
-        height: 64px;
+        height: var(--bar-cell-h);
     }
 
     .project-caption--meta .date,

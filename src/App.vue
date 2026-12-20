@@ -53,26 +53,38 @@ export default defineComponent({
             .then((response) => response.json())
             .then((data) => {
                 this.projects = data.filter((d: Project) => d !== undefined)
+                // sortProjectBy() also sets up the IntersectionObserver
                 this.sortProjectBy(this.params.sorting as Sorting)
-                this.addObserver()
-                if (window.location.hash.substring(1)) {
-                    const prevSrcHash = window.location.hash.substring(1)
-                    this.prevClicked = this.projects.indexOf(
-                        this.projects.filter(
-                            (p: Project) => p.src === prevSrcHash
-                        )[0]
-                    )
-                    this.setCurrentProject(this.prevClicked)
+                const prevSrcHash = window.location.hash.substring(1)
+                const prevIndex = this.projects.findIndex(
+                    (p: Project) => p.src === prevSrcHash
+                )
+                if (prevIndex >= 0) {
+                    // coming back from a sketch: bring it back to the center
+                    // (locks the observer so it doesn't select another one)
+                    this.prevClicked = prevIndex
+                    this.setCurrentProject(prevIndex)
+                    this.scrollToCurrProject('instant')
                 }
             })
     },
+    watch: {
+        /**
+         * The wall is destroyed while the about panel is open (v-if):
+         * observe the new capture elements once it is rendered again
+         */
+        whatsThis(open: boolean) {
+            if (open) {
+                this.observer?.disconnect()
+                this.observer = null
+            } else {
+                this.addObserver()
+                this.scrollToCurrProject('instant')
+            }
+        }
+    },
     beforeUnmount() {
-        const captures = Array.from(
-            document.querySelectorAll('.project-preview')
-        )
-        captures.forEach((elem) => {
-            this.observer?.unobserve(elem)
-        })
+        this.observer?.disconnect()
     },
     methods: {
         /**
@@ -137,37 +149,50 @@ export default defineComponent({
          */
         async addObserver() {
             await this.$nextTick()
+            // never stack observers: drop the previous one first
+            this.observer?.disconnect()
+            this.observer = null
+            const wall = this.$refs.theWall as HTMLElement | undefined
+            if (!wall) return // wall not rendered (about panel open)
+
             const captures = Array.from(
-                document.querySelectorAll('.project-preview')
+                wall.querySelectorAll('.project-preview')
             )
+            // the root is shrunk to a vertical line at the center of the
+            // wall: the capture crossing that line is the current project,
+            // whatever its size or the screen width
             const options: IntersectionObserverInit = {
-                root: this.$refs.theWall as Element,
-                rootMargin: '0px',
-                threshold: 1
+                root: wall,
+                rootMargin: '0px -50% 0px -50%',
+                threshold: 0
             }
-            const callback: IntersectionObserverCallback = (entries: any) => {
-                if (!this.navButtonOccurs) {
-                    // prevent selecting back slide when nav button clicked
-                    entries.forEach((entry: IntersectionObserverEntry) => {
-                        if (
-                            (window.innerWidth < 800 ||
-                                entry.intersectionRatio > 0.55) &&
-                            entry.isIntersecting
-                        ) {
-                            this.setCurrentProject(
-                                captures.indexOf(entry.target as HTMLElement)
-                            )
-                        }
-                    })
-                }
+            const callback: IntersectionObserverCallback = (entries) => {
+                // ignore the captures crossed by a nav button smooth scroll
+                if (this.navButtonOccurs) return
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        this.setCurrentProject(captures.indexOf(entry.target))
+                    }
+                })
             }
-            this.observer = new IntersectionObserver(
-                callback,
-                options
-            ) as IntersectionObserver
-            captures.forEach((elem) => {
-                this.observer?.observe(elem)
-            })
+            this.observer = new IntersectionObserver(callback, options)
+            captures.forEach((elem) => this.observer?.observe(elem))
+        },
+        /**
+         * The first and last captures may never reach the center line:
+         * select them when the wall is scrolled to its edges
+         */
+        onWallScroll() {
+            if (this.navButtonOccurs || !this.projects.length) return
+            const wall = this.$refs.theWall as HTMLElement
+            if (wall.scrollLeft <= 1) {
+                this.setCurrentProject(0)
+            } else if (
+                wall.scrollLeft + wall.clientWidth >=
+                wall.scrollWidth - 1
+            ) {
+                this.setCurrentProject(this.projects.length - 1)
+            }
         },
         openProject(src: string) {
             window.history.pushState(null, '', `#${src}`)
@@ -187,20 +212,31 @@ export default defineComponent({
                 this.scrollToCurrProject()
             }
         },
-        async scrollToCurrProject() {
+        async scrollToCurrProject(behavior: ScrollBehavior = 'smooth') {
             this.navButtonOccurs = true
             await this.$nextTick()
-            const captures = Array.from(
-                document.querySelectorAll('.project-preview')
-            )
-            captures[this.currProjectIndex]?.scrollIntoView({
-                behavior: 'smooth',
-                inline: 'center'
-            })
-
-            setTimeout(() => {
+            const wall = this.$refs.theWall as HTMLElement | undefined
+            const target = wall?.querySelectorAll('.project-preview')[
+                this.currProjectIndex
+            ]
+            if (!wall || !target) {
                 this.navButtonOccurs = false
-            }, 125)
+                return
+            }
+            // release the lock once the scroll has really ended
+            // (scrollend, with a timeout for browsers without it)
+            let fallback = 0
+            const release = () => {
+                clearTimeout(fallback)
+                wall.removeEventListener('scrollend', release)
+                this.navButtonOccurs = false
+            }
+            wall.addEventListener('scrollend', release)
+            fallback = window.setTimeout(release, 1000)
+            target.scrollIntoView({ behavior, inline: 'center', block: 'nearest' })
+        },
+        padNumber(x: number, leadingZero: number) {
+            return String(x).padStart(leadingZero, '0')
         }
     }
 })
@@ -213,6 +249,7 @@ export default defineComponent({
             v-if="!whatsThis"
             ref="theWall"
             @wheel.prevent="onWheel"
+            @scroll.passive="onWallScroll"
         >
             <header>
                 <h1 lang="en">
@@ -250,7 +287,11 @@ export default defineComponent({
                 <nav>
                     <ul>
                         <li>
-                            <button @click="prevProj">
+                            <button
+                                aria-label="Previous project"
+                                :disabled="currProjectIndex === 0"
+                                @click="prevProj"
+                            >
                                 <svg class="icon icon-chevron-left">
                                     <use xlink:href="#icon-chevron-left"></use>
                                 </svg>
@@ -258,12 +299,18 @@ export default defineComponent({
                         </li>
                         <li>
                             <label class="projectIdx"
-                                >{{ currProjectIndex + 1 }} /
+                                >{{ padNumber(currProjectIndex + 1, 3) }} /
                                 {{ projects.length }}</label
                             ><small>projects</small>
                         </li>
                         <li>
-                            <button @click="nextProj">
+                            <button
+                                aria-label="Next project"
+                                :disabled="
+                                    currProjectIndex >= projects.length - 1
+                                "
+                                @click="nextProj"
+                            >
                                 <svg class="icon icon-chevron-right">
                                     <use xlink:href="#icon-chevron-right"></use>
                                 </svg>
@@ -324,7 +371,7 @@ export default defineComponent({
 
     .the-wall header h1 {
         text-align: left;
-        font-size: 18vw;
+        --fs-display: 18vw;
         word-wrap: break-word;
         overflow-wrap: break-word;
     }
@@ -377,7 +424,7 @@ export default defineComponent({
     vertical-align: middle;
 }
 
-.ui nav ul li button:hover svg {
+.ui nav ul li button:hover:not(:disabled) svg {
     fill: var(--color-primary);
 }
 
@@ -409,7 +456,7 @@ footer span p {
 button#toggleAbout {
     padding: 0.25em;
     color: var(--color-text);
-    font-size: 1.5em;
+    font-size: var(--fs-lg);
     background: none;
     writing-mode: vertical-rl;
     text-orientation: mixed;

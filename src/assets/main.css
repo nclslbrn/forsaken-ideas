@@ -1,14 +1,73 @@
 @import './color.css';
 
+/*
+ * Martian Mono (SIL OFL 1.1, see MartianMono-OFL.txt)
+ * Variable: weight 100-800, width 75%-112.5%
+ */
 @font-face {
-    font-family: Geist;
+    font-family: 'Martian Mono';
     font-style: normal;
-    font-weight: 100 900;
+    font-weight: 100 800;
+    font-stretch: 75% 112.5%;
     font-display: swap;
-    src: url('GeistVF.woff2') format('woff2');
+    src: url('MartianMono-latin.woff2') format('woff2-variations');
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+        U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+        U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'Martian Mono';
+    font-style: normal;
+    font-weight: 100 800;
+    font-stretch: 75% 112.5%;
+    font-display: swap;
+    src: url('MartianMono-latin-ext.woff2') format('woff2-variations');
+    unicode-range:
+        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+        U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+        U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 :root {
-    font-family: 'Geist', sans-serif;
+    font-family: var(--font-mono);
+
+    /*
+     * Type system: every text style in the app uses these tokens.
+     * Sizes        xs   labels, file lists
+     *              sm   secondary text (commit log, small)
+     *              md   body text, controls
+     *              lg   emphasized UI (project title, counter, info)
+     *              xl   section headings
+     *              2xl  page title (about)
+     *              display  wall title
+     */
+    --fs-xs: 0.6875rem;
+    --fs-sm: 0.75rem;
+    --fs-md: 0.85rem;
+    --fs-lg: 1.0625rem;
+    --fs-xl: 1.5rem;
+    --fs-2xl: 2.5rem;
+    --fs-display: 9vw;
+
+    --fw-regular: 400;
+    --fw-medium: 500;
+    --fw-bold: 600;
+
+    --lh-tight: 1.1; /* headings, display */
+    --lh-ui: 1.5; /* controls, single lines */
+    --lh-text: 1.8; /* paragraphs */
+
+    /* background dot pattern */
+    --dot-size: 0.5px;
+    --dot-gap: 14px;
+    --dot-color: color-mix(in srgb, var(--color-text) 14%, transparent);
+
+    /* height shared by every cell of the bottom bar */
+    --bar-cell-h: 3.5rem;
+
+    --font-mono:
+        'Martian Mono', 'IBM Plex Mono', 'JetBrains Mono', ui-monospace,
+        'Cascadia Mono', Menlo, Consolas, monospace;
     --color-text-light: #1d2021;
     --color-bg-light: #fefefe;
     --color-solid-light: #ffffff;
@@ -51,16 +110,9 @@
     }
 }
 
-@supports (font-variation-settings: normal) {
-    :root {
-        font-family: 'Geist', sans-serif;
-        font-optical-sizing: auto;
-    }
-}
-
 html {
     -webkit-font-smoothing: antialiased;
-    font-size: 16px;
+    font-size: 100%;
 }
 
 ::-webkit-scrollbar {
@@ -110,12 +162,10 @@ body {
     transition:
         color 0.5s,
         background-color 0.5s;
-    line-height: 1.6;
-    font-family:
-        'IBM Plex Mono', 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Menlo,
-        Consolas, monospace;
-    font-size: 16px;
-    font-weight: 500;
+    line-height: var(--lh-ui);
+    font-family: var(--font-mono);
+    font-size: var(--fs-md);
+    font-weight: var(--fw-regular);
     text-shadow: 0 0 6px color-mix(in srgb, var(--color-text) 25%, transparent);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -127,42 +177,39 @@ body {
     height: 100vh;
     height: -webkit-fill-available;
     background: var(--color-bg);
-    background: radial-gradient(
-        farthest-corner var(--color-solid),
-        var(--color-bg)
-    );
+    background:
+        /* dot pattern texture */
+        radial-gradient(
+                circle,
+                var(--dot-color) var(--dot-size),
+                transparent calc(var(--dot-size) + 0.5px)
+            )
+            center / var(--dot-gap) var(--dot-gap),
+        radial-gradient(farthest-corner, var(--color-solid), var(--color-bg));
 }
 
 h1,
 h2,
 h3,
 h4 {
-    font-weight: 900;
-    font-family:
-        'Geist',
-        -apple-system,
-        BlinkMacSystemFont,
-        'Segoe UI',
-        Roboto,
-        'Helvetica Neue',
-        Arial,
-        sans-serif,
-        'Apple Color Emoji',
-        'Segoe UI Emoji',
-        'Segoe UI Symbol';
+    font-family: var(--font-mono);
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-tight);
+    letter-spacing: -0.075em;
 }
 
-h1 {
-    font-size: 2.3em;
-}
+h1,
 h2 {
-    font-size: 2em;
+    font-size: var(--fs-2xl);
 }
 h3 {
-    font-size: 1.8em;
+    font-size: var(--fs-xl);
+}
+h4 {
+    font-size: var(--fs-lg);
 }
 p {
-    line-height: 2;
+    line-height: var(--lh-text);
     margin-bottom: 1.6em;
 }
 
@@ -178,28 +225,32 @@ header h1 span {
 .ui nav ul li button,
 .ui nav ul li label {
     display: block;
-    font-size: 1.2em;
+    font-size: var(--fs-lg);
     text-align: center;
-    line-height: 1.6;
+    line-height: var(--lh-ui);
 }
 
-.project-caption--title {
-    font-size: 1.32em;
-    font-weight: 800;
+.ui nav ul li {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: var(--bar-cell-h);
 }
 
 .ui nav ul li button {
-    padding: 0.825em 1.1em;
+    height: 100%;
+    padding: 0 1.1em;
+    line-height: 0.5;
 }
 
 .ui nav ul li label {
-    padding: 0.5em 1.1em 0 1.1em;
+    padding: 0 1.1em;
 }
 
 .ui nav ul li small {
     display: block;
-    padding: 0 1.1em 0.5em 1.1em;
-    font-size: 0.9;
+    padding: 0 1.1em;
+    font-size: var(--fs-xs);
     line-height: 1;
     text-align: center;
 }
@@ -215,7 +266,7 @@ main {
 }
 
 strong {
-    font-weight: 700;
+    font-weight: var(--fw-bold);
 }
 
 img {
@@ -271,6 +322,14 @@ button:focus,
     color: var(--color-secondary);
 }
 
+button:disabled,
+button:disabled:hover {
+    opacity: 0.3;
+    cursor: default;
+    background: var(--color-bg);
+    color: var(--color-text);
+}
+
 a.button {
     text-decoration: none;
 }
@@ -297,23 +356,32 @@ a.button {
     display: block;
     margin: 0 0.1em;
     fill: var(--color-text);
-    font-size: 9vw;
-    font-weight: 600;
+    font-size: var(--fs-display);
     white-space: normal;
-    line-height: 1;
+    line-height: var(--lh-tight);
     hyphens: auto;
     overflow-wrap: break-word;
 }
 
 p,
 input {
-    font-size: 1em;
+    font-size: var(--fs-md);
     hyphens: auto;
     word-wrap: break-word;
 }
 
 small {
-    font-size: 0.8rem;
+    font-size: var(--fs-sm);
+}
+
+/* small uppercase label in front of a value (date, topic, sort) */
+.meta-label {
+    margin-right: 1ch;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-regular);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.55;
 }
 
 .row {

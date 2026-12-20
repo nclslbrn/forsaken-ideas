@@ -13,7 +13,7 @@ export default {
 </script>
 <template>
     <form id="order-grid">
-        <span>Sorted by </span>
+        <span class="meta-label">sort</span>
         <button
             :class="{ active: params.sorting === 'title' }"
             @click.prevent="$emit('sortProjectBy', 'title')"
@@ -32,30 +32,33 @@ export default {
         >
             topic
         </button>
-        <span> in </span>
-        <button @click.prevent="$emit('sortInverse')">
-            {{ params.asc ? 'ascending' : 'descending' }}
+        <button
+            :aria-label="`Order: ${params.asc ? 'ascending' : 'descending'}`"
+            @click.prevent="$emit('sortInverse')"
+        >
+            {{ params.asc ? '↑ asc' : '↓ desc' }}
         </button>
-        <span> order.</span>
     </form>
 </template>
 <style scoped>
 form {
-    padding: 1em;
+    display: flex;
+    align-items: center;
+    height: var(--bar-cell-h);
+    padding: 0 1em;
     width: 100%;
+    white-space: nowrap;
     border-top: 1px solid var(--color-border);
     border-right: 1px solid var(--color-border);
-    max-height: 64px;
 }
 
 @media screen and (min-width: 800px) {
     form button {
         position: relative;
         padding: 0.5em 0;
-        margin-left: 0.5em;
+        margin-left: 1em;
         font-size: inherit;
         border: none;
-        text-decoration: underline;
     }
 
     form button:hover,

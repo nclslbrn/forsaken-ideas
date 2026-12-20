@@ -441,10 +441,9 @@ export default {
     padding: 1rem;
     background: var(--color-bg);
     color: var(--color-text);
-    font-family:
-        'IBM Plex Mono', 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Menlo,
-        Consolas, monospace;
-    font-size: 0.85rem;
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-ui);
     background-image: repeating-linear-gradient(
         0deg,
         transparent 0 2px,
@@ -469,8 +468,8 @@ export default {
 }
 .cg-head h2 {
     margin: 0;
-    font-size: 1rem;
-    font-weight: 400;
+    font-size: var(--fs-md);
+    font-weight: var(--fw-medium);
 }
 .cg-caret {
     margin-left: 0.2ch;
@@ -570,8 +569,8 @@ export default {
 .cg-nav h3 {
     flex: 1;
     margin: 0;
-    font-size: 0.9rem;
-    font-weight: 400;
+    font-size: var(--fs-md);
+    font-weight: var(--fw-medium);
     text-align: center;
 }
 .cg-nav h3::before {
@@ -608,7 +607,7 @@ export default {
 }
 .cg-folder {
     margin-top: 0.4rem;
-    font-size: 0.8rem;
+    font-size: var(--fs-xs);
 }
 .cg-folder li {
     padding-left: 1.5ch;

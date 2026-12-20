@@ -200,8 +200,7 @@ export default {
 }
 
 #about h2 {
-    font-weight: 300;
-    font-size: 4.5em;
+    font-size: var(--fs-2xl);
 }
 
 #about h2,
@@ -235,9 +234,8 @@ export default {
 .site-description p {
     clear: both;
     float: none;
-    font-size: 1.2em;
-    line-height: 1.5em;
-    font-weight: 400;
+    font-size: var(--fs-md);
+    line-height: var(--lh-text);
     hyphens: none;
 }
 
