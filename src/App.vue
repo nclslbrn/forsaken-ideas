@@ -216,9 +216,10 @@ export default defineComponent({
             this.navButtonOccurs = true
             await this.$nextTick()
             const wall = this.$refs.theWall as HTMLElement | undefined
-            const target = wall?.querySelectorAll('.project-preview')[
-                this.currProjectIndex
-            ]
+            const target =
+                wall?.querySelectorAll('.project-preview')[
+                    this.currProjectIndex
+                ]
             if (!wall || !target) {
                 this.navButtonOccurs = false
                 return
@@ -233,7 +234,11 @@ export default defineComponent({
             }
             wall.addEventListener('scrollend', release)
             fallback = window.setTimeout(release, 1000)
-            target.scrollIntoView({ behavior, inline: 'center', block: 'nearest' })
+            target.scrollIntoView({
+                behavior,
+                inline: 'center',
+                block: 'nearest'
+            })
         },
         padNumber(x: number, leadingZero: number) {
             return String(x).padStart(leadingZero, '0')
@@ -287,6 +292,13 @@ export default defineComponent({
                 <nav>
                     <ul>
                         <li>
+                            <span class="meta-label">Project</span>
+                            <label class="projectIdx"
+                                >{{ padNumber(currProjectIndex + 1, 3) }} /
+                                {{ projects.length }}</label
+                            >
+                        </li>
+                        <li>
                             <button
                                 aria-label="Previous project"
                                 :disabled="currProjectIndex === 0"
@@ -296,12 +308,6 @@ export default defineComponent({
                                     <use xlink:href="#icon-chevron-left"></use>
                                 </svg>
                             </button>
-                        </li>
-                        <li>
-                            <label class="projectIdx"
-                                >{{ padNumber(currProjectIndex + 1, 3) }} /
-                                {{ projects.length }}</label
-                            ><small>projects</small>
                         </li>
                         <li>
                             <button
@@ -390,6 +396,16 @@ export default defineComponent({
         flex: 0 0 auto;
         max-width: 35%;
     }
+    .row .project-caption {
+        flex-basis: 58.33%;
+    }
+    .row .ui {
+        flex-basis: 25%;
+    }
+
+    .row footer {
+        flex-basis: 16.66%;
+    }
 }
 
 #about {
@@ -409,7 +425,7 @@ export default defineComponent({
     width: 100%;
 }
 
-.ui nav ul li:nth-child(2) {
+.ui nav ul li:first-child {
     flex-grow: 1;
 }
 
@@ -437,6 +453,7 @@ footer {
     flex-flow: row nowrap;
     align-items: center;
     flex-basis: 2.6em;
+    justify-content: space-around;
 }
 
 @media screen and (min-width: 900px) {

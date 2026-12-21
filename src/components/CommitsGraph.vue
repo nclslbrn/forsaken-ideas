@@ -435,6 +435,8 @@ export default {
     --cg-renamed: var(--color-primary);
 
     display: grid;
+    width: 100%;
+    min-width: 0;
     grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
     gap: 1.5rem;
     align-items: start;
@@ -447,12 +449,12 @@ export default {
     background-image: repeating-linear-gradient(
         0deg,
         transparent 0 2px,
-        color-mix(in srgb, var(--color-border) 50%, transparent) ; 2px 3px
+        color-mix(in srgb, var(--color-border) 50%, transparent) 2px 3px
     ); /* scanlines */
 }
 @media (max-width: 800px) {
     .cg {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 .cg a {

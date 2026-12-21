@@ -1,7 +1,57 @@
 @import './color.css';
 
+/*
+ * Martian Mono (SIL OFL 1.1, see fonts/MartianMono-OFL.txt)
+ * Variable: weight 100-800, width 75%-112.5%
+ */
+@font-face {
+    font-family: 'Martian Mono';
+    font-style: normal;
+    font-weight: 100 800;
+    font-stretch: 75% 112.5%;
+    font-display: swap;
+    src: url('./fonts/MartianMono-latin.woff2') format('woff2-variations');
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+        U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+        U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'Martian Mono';
+    font-style: normal;
+    font-weight: 100 800;
+    font-stretch: 75% 112.5%;
+    font-display: swap;
+    src: url('./fonts/MartianMono-latin-ext.woff2') format('woff2-variations');
+    unicode-range:
+        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+        U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+        U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 :root {
-    font-family: sans-serif;
+    font-family: var(--font-mono);
+
+    /* Type system, shared with the gallery (src/assets/main.css) */
+    --fs-xs: 0.6875rem;
+    --fs-sm: 0.75rem;
+    --fs-md: 0.85rem;
+    --fs-lg: 1.0625rem;
+    --fs-xl: 1.5rem;
+    --fs-2xl: 2.5rem;
+
+    --fw-regular: 400;
+    --fw-medium: 500;
+    --fw-bold: 600;
+
+    --lh-tight: 1.1; /* headings */
+    --lh-ui: 1.5; /* controls, single lines */
+    --lh-text: 1.8; /* paragraphs */
+
+    --font-mono:
+        'Martian Mono', 'IBM Plex Mono', 'JetBrains Mono', ui-monospace,
+        'Cascadia Mono', Menlo, Consolas, monospace;
+
     --color-text-light: #1d2021;
     --color-bg-light: #fff;
     --color-solid-light: #f2f2f2;
@@ -23,7 +73,6 @@
         --color-bg: var(--color-bg-light);
         --color-solid: var(--color-solid-light);
         --color-border: var(--color-border-light);
-        --color-shadow: var(--color-shadow-light);
         --color-primary: var(--dark-green);
         --color-secondary: var(--dark-purple);
         --box-shadow-default: var(--box-shadow-light-default);
@@ -36,7 +85,6 @@
         --color-bg: var(--color-bg-dark);
         --color-solid: var(--color-solid-dark);
         --color-border: var(--color-border-dark);
-        --color-shadow: var(--color-shadow-light);
         --color-primary: var(--light-green);
         --color-secondary: var(--light-blue);
         --box-shadow-default: var(--box-shadow-dark-default);
@@ -46,7 +94,7 @@
 
 html {
     -webkit-font-smoothing: antialiased;
-    font-size: 16px;
+    font-size: 100%;
 }
 
 *,
@@ -58,9 +106,7 @@ html {
 }
 
 body {
-    margin: 0;
     padding: 0;
-    box-sizing: border-box;
     background: var(--color-bg);
     color: var(--color-text);
     height: 100vh;
@@ -68,13 +114,10 @@ body {
     transition:
         color 0.5s,
         background-color 0.5s;
-    line-height: 1.6;
-    font-family:
-        -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
-        Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol';
-    font-size: 16px;
-    font-weight: 500;
+    line-height: var(--lh-ui);
+    font-family: var(--font-mono);
+    font-size: var(--fs-md);
+    font-weight: var(--fw-regular);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -116,54 +159,50 @@ h4,
 h5,
 h6 {
     margin: 3rem 0 1.38rem;
-    font-family:
-        Frutiger, 'Frutiger Linotype', Univers, Calibri, 'Gill Sans',
-        'Gill Sans MT', 'Myriad Pro', Myriad, 'DejaVu Sans Condensed',
-        'Liberation Sans', 'Nimbus Sans L', Tahoma, Geneva, 'Helvetica Neue',
-        Helvetica, Arial, sans-serif;
-    font-weight: 900;
-    line-height: 1.3;
+    font-family: var(--font-mono);
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-tight);
+    letter-spacing: -0.075em;
 }
 
+/* the off-frame panel is 300px wide: headings stop at --fs-xl */
 h1 {
     margin-top: 0;
-    font-size: 1.802rem;
+    font-size: var(--fs-xl);
 }
 
 h2 {
-    font-size: 1rem;
+    font-size: var(--fs-md);
 
     @media (min-width: 54rem) {
-        font-size: 1.602rem;
+        font-size: var(--fs-lg);
     }
 }
 
 h3 {
-    font-size: 1.424rem;
+    font-size: var(--fs-lg);
 }
 
-h4 {
-    font-size: 1.266rem;
+h4,
+h5,
+h6 {
+    font-size: var(--fs-md);
 }
 
-h5 {
-    font-size: 1.125rem;
+p {
+    font-size: var(--fs-md);
+    line-height: var(--lh-text);
 }
 
 small,
 .text_small {
-    font-size: 0.889rem;
-    color: var(--color-text);
+    font-size: var(--fs-sm);
 }
 
 .clearfix {
     display: table;
     clear: both;
     float: none;
-}
-
-a {
-    color: var(--color-text);
 }
 
 a svg,
@@ -201,7 +240,6 @@ nav#iconav {
 
 @media (min-width: 54rem) {
     nav#iconav {
-        position: absolute;
         top: 0;
         bottom: auto;
         width: 4rem;
@@ -216,7 +254,7 @@ nav#iconav ul {
     flex-flow: row nowrap;
     justify-content: center;
     border-top: 1px solid var(--color-border);
-    background: color-mix(in srgb,var(--color-bg) 50%, transparent);
+    background: color-mix(in srgb, var(--color-bg) 50%, transparent);
     backdrop-filter: blur(4px);
     list-style-type: none;
 }
@@ -245,7 +283,6 @@ nav#iconav ul {
 nav#iconav button {
     display: block;
     position: relative;
-    margin: 0.25rem;
     margin: 0.5rem;
     padding: 0.5rem;
     line-height: 1rem;
@@ -261,7 +298,6 @@ nav#iconav button svg {
     pointer-events: none;
     fill: var(--color-text);
     float: left;
-    opacity: 1;
 }
 
 nav#iconav button:hover {
@@ -304,20 +340,18 @@ body.openedOffWindow nav#iconav ul li button[data-action='openOffFrame'] {
 #offFrame > div {
     max-height: calc(100vh - 125px);
     overflow-y: auto;
+    padding: 1em;
+    margin: 1em;
+    border: 1px solid var(--color-border);
 }
 
 @media (min-width: 54rem) {
     #offFrame {
-        height: 100vh;
         width: 300px;
         max-width: 300px;
         transform: translate(-300px, 0);
         background: var(--color-solid);
     }
-}
-
-#offFrame > div {
-    opacity: 1;
 }
 
 #offFrame #projectTitle,
@@ -334,16 +368,12 @@ body.openedOffWindow nav#iconav ul li button[data-action='openOffFrame'] {
     border-bottom: 1px solid var(--color-border);
 }
 
-body.openedOffWindow nav#iconav {
-    transform: translate(0, 0);
-}
-
 body.openedOffWindow #windowFrame {
     transform: translate(0, 5vh);
 }
 
 body.openedOffWindow #offFrame {
-    transform: translate(0, 0vh);
+    transform: translate(0, 0);
 }
 
 @media (min-width: 54rem) {
@@ -360,12 +390,6 @@ body.openedOffWindow #offFrame {
     }
 }
 
-#offFrame > div {
-    padding: 1em;
-    margin: 1em;
-    border: 1px solid var(--color-border);
-}
-
 #offFrame .date svg,
 #offFrame .topic svg,
 #offFrame a svg {
@@ -379,20 +403,13 @@ body.openedOffWindow #offFrame {
     color: var(--color-primary) !important;
 }
 
-#offFrame > div > a {
-    text-decoration: none;
-}
-
 #offFrame a span {
     color: inherit;
 }
 
-#offFrame p.description {
-    font-size: 1.2em;
-}
-
 #offFrame > div > a {
     display: inline-flex;
+    text-decoration: none;
     margin: 1em 0;
     border: 1px solid var(--color-border);
     padding: 0.5em 0.75em;
@@ -406,12 +423,10 @@ body.openedOffWindow #offFrame {
 button,
 label,
 input[type='text'] {
-    font-family:
-        -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
-        sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
-    font-size: 1em;
+    font-family: var(--font-mono);
+    font-size: var(--fs-md);
+    line-height: var(--lh-ui);
     text-align: center;
-    box-sizing: border-box;
 }
 
 input[type='range'] {

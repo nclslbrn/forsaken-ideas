@@ -14,7 +14,7 @@
         "gallery:lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore",
         "gallery:format": "prettier --write src/",
         "sketch:list": "node tasks/concat-sketch-properties.mjs",
-        "sketch:publish": "cp -r ./public/sketch ./dist/",
+        "sketch:publish": "cp ./sketch/*.css ./public/sketch/ && mkdir -p ./public/sketch/fonts && cp ./src/assets/MartianMono-* ./public/sketch/fonts/ && cp -r ./public/sketch ./dist/",
         "sketch:deploy": "node tasks/deploy-sketch.mjs",
         "sketch:setup": "node tasks/cli-setup-sketch.mjs",
         "sketch:setupAll": "node tasks/setup-vite-for-all-sketches.mjs",

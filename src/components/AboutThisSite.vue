@@ -196,6 +196,8 @@ export default {
     padding: 1em;
     width: 100%;
     background-color: var(--color-solid);
+    width: 100vw;
+    overflow: hidden;
     z-index: 1;
 }
 
@@ -215,7 +217,8 @@ export default {
     margin-left: 1em;
 }
 
-#about > div {
+#about > div,
+#about > pre {
     display: flex;
     flex-flow: column nowrap;
     display: flex;
@@ -226,6 +229,7 @@ export default {
     margin-right: auto;
 }
 
+pre,
 .site-description,
 .commits-log {
     max-width: 1280px;
@@ -285,6 +289,8 @@ export default {
 }
 
 .commits-log {
+    width: 100%;
+    align-items: stretch;
     text-align: left;
     margin-bottom: 7em;
 }

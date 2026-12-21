@@ -58,7 +58,7 @@
     --lh-text: 1.8; /* paragraphs */
 
     /* background dot pattern */
-    --dot-size: 0.5px;
+    --dot-size: 0.25px;
     --dot-gap: 14px;
     --dot-color: color-mix(in srgb, var(--color-text) 14%, transparent);
 
@@ -89,7 +89,6 @@
         --color-bg: var(--color-bg-light);
         --color-solid: var(--color-solid-light);
         --color-border: var(--color-border-light);
-        --color-shadow: var(--color-shadow-light);
         --color-primary: var(--dark-red);
         --color-secondary: var(--dark-purple);
         --box-shadow-default: var(--box-shadow-light-default);
@@ -102,7 +101,6 @@
         --color-bg: var(--color-bg-dark);
         --color-solid: var(--color-solid-dark);
         --color-border: var(--color-border-dark);
-        --color-shadow: var(--color-shadow-light);
         --color-primary: var(--light-green);
         --color-secondary: var(--light-blue);
         --box-shadow-default: var(--box-shadow-dark-default);
@@ -232,27 +230,20 @@ header h1 span {
 
 .ui nav ul li {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     justify-content: center;
     height: var(--bar-cell-h);
+}
+
+.ui nav ul li:first-child {
+    flex-grow: 1;
+    justify-content: flex-start;
 }
 
 .ui nav ul li button {
     height: 100%;
     padding: 0 1.1em;
     line-height: 0.5;
-}
-
-.ui nav ul li label {
-    padding: 0 1.1em;
-}
-
-.ui nav ul li small {
-    display: block;
-    padding: 0 1.1em;
-    font-size: var(--fs-xs);
-    line-height: 1;
-    text-align: center;
 }
 
 main {
