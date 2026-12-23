@@ -227,17 +227,17 @@ export default [
     // 26 another shrink
     ({ x, y, frame }, { NUM_FRAME, MAX_ROWS }) => {
         const t = frame / NUM_FRAME,
-            normY = sin(((x & y) ^ x) / MAX_ROWS),
-            ty = sin((t + normY) << t)
+            normY = ((x & y) ^ x) / MAX_ROWS,
+            ty = (t + normY) % 1
         return ty < 0.3 ? 0.1 : 0.3
     },
 
     // 27 sliding step
     ({ x, y, frame }, { NUM_FRAME, MAX_COLS, MAX_ROWS }) =>
-        (x + y * MAX_COLS + (frame / NUM_FRAME) * MAX_COLS) %
+        (x + y * MAX_COLS + (frame / NUM_FRAME) * MAX_COLS * MAX_ROWS * 0.5) %
             (MAX_COLS * MAX_ROWS * 0.5) <
             MAX_ROWS * MAX_COLS * 0.1 ||
-        (x * MAX_ROWS + y + (frame / NUM_FRAME) * MAX_ROWS) %
+        (x * MAX_ROWS + y + (frame / NUM_FRAME) * MAX_COLS * MAX_ROWS * 0.5) %
             (MAX_COLS * MAX_ROWS * 0.5) >
             MAX_ROWS * MAX_COLS * 0.4
             ? 0.75
@@ -286,7 +286,7 @@ export default [
     // 33 buggy scan and heavy rain
     ({ x, y, frame }, { NUM_FRAME, MAX_ROWS }) => {
         const t = frame / NUM_FRAME
-        const v = sin((y + (frame % x) + ((y ^ 6) | x % 3)) / MAX_ROWS)
+        const v = sin((y + (frame % x) + ((y ^ 6) | (x % 3))) / MAX_ROWS)
         return (v + t) % 1 < 0.5 ? 0.3 : 0.1
     },
 
@@ -294,7 +294,7 @@ export default [
     ({ x, y, frame }, { NUM_FRAME, MAX_ROWS }) => {
         const t = frame / NUM_FRAME
         const v = sin(
-            (x + ((frame / 4) % (y / 4)) + ((x ^ 2) | y % (MAX_ROWS / 4))) /
+            (x + ((frame / 4) % (y / 4)) + ((x ^ 2) | (y % (MAX_ROWS / 4)))) /
                 MAX_ROWS
         )
         return (v + t) % 1 < 0.5 ? 0.3 : 0.1

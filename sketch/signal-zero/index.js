@@ -2,13 +2,13 @@ import infobox from '../../sketch-common/infobox'
 import handleAction from '../../sketch-common/handle-action'
 // import '../framed-canvas.css'
 import '../full-canvas.css'
-import { rect, group, svgDoc, asSvg } from '@thi.ng/geom'
+import { group, svgDoc, asSvg } from '@thi.ng/geom'
 import { FMT_yyyyMMdd_HHmmss } from '@thi.ng/date'
 import { downloadCanvas, downloadWithMime } from '@thi.ng/dl-asset'
 import { draw } from '@thi.ng/hiccup-canvas'
-import { charsGrid } from './charsGrid'
+import { composeFrame } from './composeFrame'
+import { createSchedule } from './autonomous'
 import state from './state'
-import { weightedRandom } from '@thi.ng/random'
 
 const ROOT = document.getElementById('windowFrame'),
     CANVAS = document.createElement('canvas'),
@@ -17,7 +17,7 @@ const ROOT = document.getElementById('windowFrame'),
 let comp = [],
     frame = 0,
     loop = 0,
-    nextChange = {},
+    schedule = {},
     lastTime,
     currentTime,
     isRecording = false,
@@ -25,19 +25,6 @@ let comp = [],
     mode = 'autonomous' // could also be 'static'
 
 ROOT.appendChild(CANVAS)
-
-const possibleChange = {
-    animation: 3,
-    text: 1,
-    rule: 1,
-    palette: 1,
-    colorAxis: 6,
-    colorSectionNum: 6
-}
-const randVariation = weightedRandom(
-    Object.keys(possibleChange),
-    Object.values(possibleChange)
-)
 
 const init = () => {
     state.initstate()
@@ -51,32 +38,13 @@ const launch = () => {
     cancelAnimationFrame(animate)
     frame = 0
     loop = 0
-    requestChange()
+    schedule = createSchedule()
     animate()
 }
 
-// Return
-const requestChange = () => {
-    /*
-    const availableChanges = Object.keys(state.updateChoice)
-    console.log(availableChanges)
-    */
-
-    const NUM_FRAME = state.constants.NUM_FRAME
-
-    nextChange = {
-        delay: Math.max(
-            1,
-            (frame + Math.floor(Math.random() * 0.2 * NUM_FRAME)) %
-                (NUM_FRAME - 2)
-        ),
-        variation: Math.random() > 0.5 ? randVariation() : false
-    }
-}
-
 const animate = () => {
-    const { NUM_FRAME, SIZE, FPS_INTERVAL, WEIGHT } = state.constants
-    const { palette, text } = state.variations
+    const { NUM_FRAME, FPS_INTERVAL } = state.constants
+    const { text } = state.variations
     isPlaying && requestAnimationFrame(animate)
     currentTime = performance.now()
     if (!lastTime) lastTime = currentTime
@@ -89,28 +57,11 @@ const animate = () => {
             if (mode === 'autonomous') loop++
             if (isRecording && mode === 'static') isPlaying = false
         }
-        if (
-            nextChange.delay &&
-            mode === 'autonomous' &&
-            frame === nextChange.delay
-        ) {
-            nextChange.variation && state.updateChoice[nextChange.variation]()
-            requestChange()
-        }
-
-        if (frame)
-            comp = [
-                rect(SIZE, { fill: palette.background }),
-                group(
-                    {
-                        weight: WEIGHT,
-                        strokeLinejoin: 'round',
-                        strokeLinecap: 'round'
-                    },
-                    charsGrid(state, frame)
-                )
-            ]
-
+        comp = composeFrame(
+            state,
+            frame,
+            mode === 'autonomous' ? schedule : null
+        )
         draw(CTX, group({}, comp))
 
         if (isPlaying && isRecording) {
@@ -188,8 +139,8 @@ window.onkeydown = (e) => {
 
         case 'l':
             console.log(
-                'nextChange',
-                nextChange,
+                'schedule',
+                schedule,
                 ' frame',
                 frame,
                 'variation',

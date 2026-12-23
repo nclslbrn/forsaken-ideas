@@ -1,33 +1,34 @@
 import { pickRandom } from '@thi.ng/random'
-import { randMinMax } from '@thi.ng/vectors'
 import TEXTS from './TEXTS'
 import RULES from './RULES'
-import THEMES from './THEMES'
-import { randPartition } from './partition'
+import { createColorField } from './colorField'
+import { createLetters } from './letters'
 import animators from './animators'
 
 const state = {
     // Evolving animation variables
     variations: {},
+    // Tone of each cell, it evolves frame after frame
+    colorField: null,
+    // Letter of each cell, replaced one by one
+    letters: null,
+    // Animation being left { from, frame, duration }, null most of the time
+    transition: null,
     // Constants sketch variable
     constants: {},
     // Functions to set/update variations values
     updateChoice: {
         animation: (incr = false) => {
             if (incr) {
-                const animIdx = state.variations.animation + incr
-                if (animIdx < 0) {
-                    state.variations.animation = animators.length - 1
-                } else if (animIdx > animators.length - 1) {
-                    state.variations.animation = 0
-                } else {
-                    state.variations.animation = animIdx
-                }
+                state.variations.animation =
+                    (state.variations.animation + incr + animators.length) %
+                    animators.length
             } else {
                 state.variations.animation = Math.floor(
                     Math.random() * animators.length
                 )
             }
+            state.transition = null
             console.log('animation: ', state.variations.animation)
             state.variations.fontSize = animators[state.variations.animation]
         },
@@ -39,56 +40,16 @@ const state = {
             state.variations.rule = pickRandom(RULES)
 
             console.log('rule: ', state.variations.rule)
-        },
-        palette: () => {
-            const [background, ...colors] = pickRandom(THEMES)
-            state.variations.palette = {
-                background,
-                colors: colors.sort(() => (Math.random() > 0.5 ? -1 : 1))
-            }
-            console.log(
-                colors.reduce(
-                    (acc, col, i) =>
-                        acc + `%c ${i === 0 ? 'color' : ''}██ ${col} \n`,
-                    ''
-                ),
-                ...colors.map(
-                    (col) => `background: ${background}; color: ${col}`
-                )
-            )
-        },
-        colorAxis: () => {
-            state.variations.colorAxis = Math.random() > 0.5
-            if (state.variations.colorSectionNum)
-                state.variations.partition = randPartition(
-                    state.variations.colorSectionNum,
-                    state.variations.colorAxis
-                        ? state.constants.MAX_COLS
-                        : state.constants.MAX_ROWS
-                )
-            console.log(
-                'colorAxis: ' + (state.variations.colorAxis ? 'x' : 'y')
-            )
-        },
-        colorSectionNum: () => {
-            state.variations.colorSectionNum = randMinMax(
-                Math.ceil(state.variations.palette.colors.length / 2),
-                state.variations.palette.colors.length - 1
-            )
-            state.variations.partition = randPartition(
-                state.variations.colorSectionNum,
-                state.variations.colorAxis
-                    ? state.constants.MAX_COLS
-                    : state.constants.MAX_ROWS
-            )
-            console.log('colorSectionNum: ', state.variations.colorSectionNum)
         }
     },
-    initstate: () => {
+    // The size is the one of the window, unless another one is given
+    initstate: (size) => {
         const PX_RATIO = window.devicePixelRatio,
-            SIZE = [window.innerWidth, window.innerHeight].map((d) =>
-                PX_RATIO > 1 ? Math.floor(PX_RATIO * 0.75 * d) : d
-            ),
+            SIZE =
+                size ||
+                [window.innerWidth, window.innerHeight].map((d) =>
+                    PX_RATIO > 1 ? Math.floor(PX_RATIO * 0.75 * d) : d
+                ),
             MARGIN = 60,
             MAX_COLS = Math.floor(SIZE[0] / 18),
             MAX_ROWS = Math.floor(SIZE[1] / 24),
@@ -115,8 +76,10 @@ const state = {
                 '______________::::::::|||/\\___/..%..\\\\' +
                 '== == === == == __ ____ _____ _____  []..'
         }
+        state.colorField = createColorField(MAX_COLS, MAX_ROWS)
         const propToInit = Object.keys(state.updateChoice)
         propToInit.forEach((prop) => state.updateChoice[prop]())
+        state.letters = createLetters(state.variations, state.constants)
     }
 }
 
